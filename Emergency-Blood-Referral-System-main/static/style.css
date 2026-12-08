@@ -1,0 +1,658 @@
+
+/* =================================
+   SMARTBLOOD - FRONT PAGE DESIGN
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(
+        120deg,
+        #ffc5d4,
+        #fff5f8,
+        #ffd5e1
+    );
+    color: #102b50;
+    overflow-x: hidden;
+}
+
+
+/* HEADER */
+
+.header {
+    width: 96%;
+    min-height: 75px;
+    margin: 20px auto;
+    padding: 10px 35px;
+    background: rgba(255,255,255,0.96);
+    border-radius: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    box-shadow: 0 5px 20px rgba(150,0,30,0.10);
+    position: relative;
+    z-index: 5;
+}
+
+
+/* LOGO */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 34px;
+    font-weight: 800;
+    color: #102b50;
+}
+
+.red {
+    color: #d60016;
+}
+
+.blue {
+    color: #102b50;
+}
+
+.logo-drop {
+    width: 43px;
+    height: 49px;
+    background: #d60016;
+    color: white;
+    font-size: 30px;
+    font-weight: bold;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 55% 55% 55% 10%;
+    transform: rotate(-45deg);
+}
+
+.logo-drop::first-letter {
+    transform: rotate(45deg);
+}
+
+
+/* NAVIGATION */
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+nav a {
+    color: #102b50;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 700;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px 3px;
+    transition: 0.3s;
+}
+
+nav a span {
+    font-size: 23px;
+}
+
+nav a:hover,
+nav a.active {
+    color: #d60016;
+}
+
+nav a.active {
+    border-bottom: 4px solid #d60016;
+}
+
+
+/* HERO */
+
+.hero {
+    width: 100%;
+    min-height: 590px;
+    padding: 25px 20px 70px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+    background:
+        radial-gradient(
+            ellipse at center,
+            #ffffff 0%,
+            #fff8fa 48%,
+            #ffdce6 100%
+        );
+}
+
+
+/* HEARTBEAT */
+
+.heartbeat {
+    width: 58%;
+    max-width: 800px;
+    margin: 5px auto 12px;
+}
+
+.heartbeat svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+
+/* MAIN HEADING */
+
+.hero h1 {
+    font-size: clamp(38px, 5.5vw, 72px);
+    font-weight: 900;
+    line-height: 1.15;
+    margin: 5px auto 15px;
+    white-space: nowrap;
+}
+
+.hero h2 {
+    font-size: clamp(22px, 3vw, 39px);
+    font-weight: 800;
+    margin-bottom: 18px;
+    color: #102b50;
+}
+
+.hero-description {
+    font-size: 23px;
+    color: #40536e;
+    margin-bottom: 28px;
+}
+
+
+/* HERO BUTTONS */
+
+.hero-buttons {
+    width: fit-content;
+    min-height: 76px;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #102b50;
+    border: 4px solid #d60016;
+    border-radius: 50px;
+    padding: 0 20px;
+
+    box-shadow: 0 5px 12px rgba(150,0,30,0.15);
+}
+
+.hero-btn {
+    color: white;
+    text-decoration: none;
+    font-size: 21px;
+    font-weight: 700;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 12px 25px;
+    transition: 0.3s;
+}
+
+.hero-btn:hover {
+    color: #ffb8c9;
+    transform: scale(1.04);
+}
+
+.button-icon {
+    font-size: 27px;
+}
+
+.button-divider {
+    width: 2px;
+    height: 45px;
+    background: white;
+}
+
+
+/* STATISTICS CARDS */
+
+.stats {
+    width: 85%;
+    max-width: 1150px;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+
+    margin: 38px auto 0;
+}
+
+.stat-card {
+    min-height: 112px;
+    padding: 15px 20px;
+
+    background: white;
+    border-radius: 25px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    box-shadow: 0 5px 15px rgba(100,0,30,0.12);
+}
+
+.stat-icon {
+    min-width: 95px;
+    font-size: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.donor-icon {
+    color: #d60016;
+}
+
+.receiver-icon {
+    color: #d60016;
+}
+
+.request-icon {
+    color: #102b50;
+}
+
+.stat-divider {
+    height: 65px;
+    width: 2px;
+    background: #e00020;
+}
+
+.stat-info {
+    text-align: left;
+}
+
+.stat-info h3 {
+    color: #102b50;
+    font-size: 36px;
+    font-weight: 900;
+    margin-bottom: 5px;
+}
+
+.stat-info p {
+    color: #40536e;
+    font-size: 17px;
+}
+
+
+/* FOOTER */
+
+.footer {
+    min-height: 100px;
+    padding: 35px 15px 20px;
+
+    background: linear-gradient(
+        180deg,
+        #ed001b,
+        #c90018
+    );
+
+    color: white;
+    position: relative;
+    text-align: center;
+}
+
+/* Decorative red waves */
+
+.footer::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -35px;
+    height: 45px;
+
+    background: #e9001c;
+    border-radius: 50% 50% 0 0 / 65% 65% 0 0;
+}
+
+.footer-content {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+}
+
+.footer-content p {
+    font-size: 20px;
+}
+
+.footer-line {
+    width: 100px;
+    height: 2px;
+    background: white;
+}
+
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 900px) {
+
+    .header {
+        flex-direction: column;
+        gap: 12px;
+        border-radius: 25px;
+        padding: 15px;
+    }
+
+    nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 14px;
+    }
+
+    .hero h1 {
+        white-space: normal;
+    }
+
+    .stats {
+        width: 95%;
+        gap: 12px;
+    }
+
+    .stat-card {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .stat-divider {
+        display: none;
+    }
+
+    .stat-info {
+        text-align: center;
+    }
+
+    .stat-icon {
+        min-width: auto;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .hero {
+        padding: 30px 12px 55px;
+    }
+
+    .heartbeat {
+        width: 90%;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .hero h2 {
+        font-size: 21px;
+    }
+
+    .hero-description {
+        font-size: 16px;
+    }
+
+    .hero-buttons {
+        min-height: 60px;
+        padding: 0 8px;
+    }
+
+    .hero-btn {
+        font-size: 14px;
+        padding: 10px;
+        gap: 5px;
+    }
+
+    .button-icon {
+        font-size: 20px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+        flex-direction: row;
+    }
+
+    .stat-divider {
+        display: block;
+    }
+
+    .stat-info {
+        text-align: left;
+    }
+
+    .footer-content {
+        gap: 10px;
+    }
+
+    .footer-line {
+        width: 30px;
+    }
+
+    .footer-content p {
+        font-size: 13px;
+    }
+}
+
+/* =========================================
+   SMARTBLOOD - DONOR & RECEIVER FORM DESIGN
+========================================= */
+
+.form-container {
+    width: 90%;
+    max-width: 550px;
+    margin: 35px auto;
+    padding: 30px 35px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px rgba(150, 0, 30, 0.12);
+    box-sizing: border-box;
+}
+
+.form-container h1 {
+    text-align: center;
+    color: #c90035;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.form-container .form-info {
+    text-align: center;
+    color: #666;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+/* FORM VERTICAL LAYOUT */
+
+.form-container form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+/* LABEL */
+
+.form-container form > label {
+    display: block;
+    width: 100%;
+    font-size: 15px;
+    font-weight: 600;
+    color: #102b50;
+    margin: 12px 0 7px;
+}
+
+/* INPUT AND SELECT */
+
+.form-container form input:not([type="checkbox"]),
+.form-container form select,
+.form-container form textarea {
+    display: block;
+    width: 100%;
+    min-height: 45px;
+    padding: 11px 13px;
+    margin: 0 0 8px;
+    border: 1px solid #e5b5c5;
+    border-radius: 8px;
+    background: #fffafb;
+    font-size: 15px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.form-container form input:focus,
+.form-container form select:focus,
+.form-container form textarea:focus {
+    border-color: #d60035;
+    box-shadow: 0 0 5px rgba(214, 0, 53, 0.15);
+}
+
+/* PASSWORD */
+
+.form-container .password-wrapper {
+    position: relative;
+    width: 100%;
+    margin-bottom: 8px;
+}
+
+.form-container .password-wrapper input {
+    width: 100%;
+    padding-right: 45px;
+}
+
+.form-container .password-toggle {
+    position: absolute;
+    right: 14px;
+    top: 12px;
+    cursor: pointer;
+}
+
+/* CHECKBOX */
+
+.form-container .consent-box {
+    width: 100%;
+    margin: 15px 0;
+    padding: 12px;
+    background: #fff5f8;
+    border: 1px solid #f2d1dc;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.form-container .consent-box label,
+.form-container .consent-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #444;
+}
+
+.form-container .consent-box input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    min-height: auto;
+    margin-top: 3px;
+    flex-shrink: 0;
+}
+
+/* SUBMIT BUTTON */
+
+.form-container form button {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 15px;
+    padding: 12px;
+    background: #d60035;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.form-container form button:hover {
+    background: #a90029;
+}
+
+/* HELP TEXT */
+
+.form-container .help-text {
+    font-size: 12px;
+    color: #666;
+    margin: 0 0 8px;
+}
+
+.form-container .bottom-text {
+    text-align: center;
+    margin-top: 20px;
+    color: #555;
+}
+
+/* ERROR MESSAGE */
+
+.form-container .error {
+    background: #ffe5e5;
+    color: #b00020;
+    padding: 12px;
+    border-radius: 7px;
+    margin-bottom: 15px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+    .form-container {
+        width: 94%;
+        padding: 22px 18px;
+        margin: 20px auto;
+    }
+
+    .form-container h1 {
+        font-size: 23px;
+    }
+}
+/* REMOVE BACKGROUND ONLY FROM CREATOR NAME */
+
+.footer h3,
+footer h3,
+h3 {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+}

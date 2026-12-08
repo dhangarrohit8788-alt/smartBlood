@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Receiver Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div class="logo">
+        🩸 SmartBlood
+    </div>
+
+    <nav>
+
+        <a href="/">
+            Home
+        </a>
+
+        <a href="/receiver-dashboard">
+            Dashboard
+        </a>
+
+        <a href="/search">
+            Search
+        </a>
+
+        <a href="/profile">
+            Profile
+        </a>
+
+        <a href="/logout">
+            Logout
+        </a>
+
+    </nav>
+
+</header>
+
+
+<div class="dashboard">
+
+
+    <!-- =================================================
+         WELCOME
+    ================================================== -->
+
+    <h1>
+        Receiver Dashboard
+    </h1>
+
+
+    <p class="welcome">
+        Welcome, {{ receiver["name"] }}! 👋
+    </p>
+
+
+    <!-- =================================================
+         RECEIVER INFORMATION
+    ================================================== -->
+
+    <div class="dashboard-card">
+
+        <div class="blood-large">
+
+            {{ receiver["blood_group"] }}
+
+        </div>
+
+
+        <div>
+
+            <h2>
+                {{ receiver["name"] }}
+            </h2>
+
+
+            <p>
+                🏥 {{ receiver["hospital"] }}
+            </p>
+
+
+            <p>
+                📍 {{ receiver["city"] }}
+            </p>
+
+
+            <p>
+
+                🩸 Required Blood:
+
+                <strong>
+                    {{ receiver["blood_group"] }}
+                </strong>
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         SMART MATCHING DONORS
+    ================================================== -->
+
+    <h2 class="section-title">
+
+        🩸 Smart Matching Donors
+
+    </h2>
+
+
+    <p class="section-info">
+
+        Your required blood group is
+
+        <strong>
+            {{ receiver["blood_group"] }}
+        </strong>.
+
+        Compatible donor groups:
+
+        <strong>
+            {{ compatible_groups|join(", ") }}
+        </strong>.
+
+        Donors from
+
+        <strong>
+            {{ receiver["city"] }}
+        </strong>
+
+        are displayed first.
+
+        Only donors who have completed 3 months
+        since their last donation are shown.
+
+    </p>
+
+
+    <!-- =================================================
+         SAME CITY DONORS
+    ================================================== -->
+
+    {% if same_city_donors %}
+
+        <h3 class="sub-title">
+
+            📍 Donors in {{ receiver["city"] }}
+
+        </h3>
+
+
+        <div class="donor-list">
+
+            {% for donor in same_city_donors %}
+
+                <div class="donor-card">
+
+                    <div class="donor-icon">
+                        🩸
+                    </div>
+
+
+                    <div class="donor-details">
+
+                        <h3>
+                            {{ donor["name"] }}
+                        </h3>
+
+
+                        <p>
+
+                            🩸 Blood Group:
+
+                            <strong>
+                                {{ donor["blood_group"] }}
+                            </strong>
+
+                        </p>
+
+
+                        <p>
+
+                            📍 City:
+
+                            {{ donor["city"] }}
+
+                        </p>
+
+
+                        <p>
+
+                            📞 Phone:
+
+                            {{ donor["phone"] }}
+
+                        </p>
+
+
+                        <span class="match-badge">
+
+                            SAME CITY MATCH
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- =================================================
+         OTHER CITY DONORS
+    ================================================== -->
+
+    {% if other_city_donors %}
+
+        <h3 class="sub-title">
+
+            🌎 Donors from Other Cities
+
+        </h3>
+
+
+        <div class="donor-list">
+
+            {% for donor in other_city_donors %}
+
+                <div class="donor-card">
+
+                    <div class="donor-icon">
+                        🩸
+                    </div>
+
+
+                    <div class="donor-details">
+
+                        <h3>
+                            {{ donor["name"] }}
+                        </h3>
+
+
+                        <p>
+
+                            🩸 Blood Group:
+
+                            <strong>
+                                {{ donor["blood_group"] }}
+                            </strong>
+
+                        </p>
+
+
+                        <p>
+
+                            📍 City:
+
+                            {{ donor["city"] }}
+
+                        </p>
+
+
+                        <p>
+
+                            📞 Phone:
+
+                            {{ donor["phone"] }}
+
+                        </p>
+
+
+                        <span class="other-match-badge">
+
+                            OTHER CITY MATCH
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- =================================================
+         NO DONOR FOUND
+    ================================================== -->
+
+    {% if not same_city_donors and not other_city_donors %}
+
+        <div class="no-data">
+
+            <h2>
+                😔 No Eligible Matching Donor Found
+            </h2>
+
+
+            <p>
+
+                Currently, no eligible donor is available
+                for blood group
+
+                <strong>
+                    {{ receiver["blood_group"] }}
+                </strong>.
+
+            </p>
+
+
+            <p>
+
+                Compatible groups are:
+
+                <strong>
+                    {{ compatible_groups|join(", ") }}
+                </strong>
+
+            </p>
+
+
+            <p>
+
+                Donors are displayed only after
+                completing 3 months from their
+                last blood donation.
+
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- =================================================
+         CREATE NEW BLOOD REQUEST
+    ================================================== -->
+
+    <h2 class="section-title">
+
+        Create New Blood Request
+
+    </h2>
+
+
+    <div class="request-form">
+
+        <form method="POST"
+              action="/create-request">
+
+
+            <label>
+                Patient Name
+            </label>
+
+
+            <input
+                type="text"
+                name="patient_name"
+                value="{{ receiver['name'] }}"
+                pattern="[A-Za-z ]+"
+                title="Patient name must contain characters and spaces only."
+                required
+            >
+
+
+            <label>
+                Blood Group Required
+            </label>
+
+
+            <select
+                name="blood_group"
+                required
+            >
+
+                <option value="">
+                    Select Blood Group
+                </option>
+
+
+                <option
+                    value="A+"
+                    {% if receiver["blood_group"] == "A+" %}
+                        selected
+                    {% endif %}
+                >
+                    A+
+                </option>
+
+
+                <option
+                    value="A-"
+                    {% if receiver["blood_group"] == "A-" %}
+                        selected
+                    {% endif %}
+                >
+                    A-
+                </option>
+
+
+                <option
+                    value="B+"
+                    {% if receiver["blood_group"] == "B+" %}
+                        selected
+                    {% endif %}
+                >
+                    B+
+                </option>
+
+
+                <option
+                    value="B-"
+                    {% if receiver["blood_group"] == "B-" %}
+                        selected
+                    {% endif %}
+                >
+                    B-
+                </option>
+
+
+                <option
+                    value="AB+"
+                    {% if receiver["blood_group"] == "AB+" %}
+                        selected
+                    {% endif %}
+                >
+                    AB+
+                </option>
+
+
+                <option
+                    value="AB-"
+                    {% if receiver["blood_group"] == "AB-" %}
+                        selected
+                    {% endif %}
+                >
+                    AB-
+                </option>
+
+
+                <option
+                    value="O+"
+                    {% if receiver["blood_group"] == "O+" %}
+                        selected
+                    {% endif %}
+                >
+                    O+
+                </option>
+
+
+                <option
+                    value="O-"
+                    {% if receiver["blood_group"] == "O-" %}
+                        selected
+                    {% endif %}
+                >
+                    O-
+                </option>
+
+            </select>
+
+
+            <label>
+                Hospital
+            </label>
+
+
+            <input
+                type="text"
+                name="hospital"
+                value="{{ receiver['hospital'] }}"
+                required
+            >
+
+
+            <label>
+                City
+            </label>
+
+
+            <input
+                type="text"
+                name="city"
+                value="{{ receiver['city'] }}"
+                pattern="[A-Za-z ]+"
+                title="City must contain characters and spaces only."
+                required
+            >
+
+
+            <button type="submit">
+
+                Create Blood Request
+
+            </button>
+
+
+        </form>
+
+    </div>
+
+
+    <!-- =================================================
+         MY REQUESTS
+    ================================================== -->
+
+    <h2 class="section-title">
+
+        My Requests
+
+    </h2>
+
+
+    {% if requests %}
+
+        <div class="request-list">
+
+            {% for req in requests %}
+
+                <div class="request-card">
+
+
+                    <h3>
+
+                        Request #{{ req["id"] }}
+
+                    </h3>
+
+
+                    <p>
+
+                        Patient:
+
+                        <strong>
+                            {{ req["patient_name"] }}
+                        </strong>
+
+                    </p>
+
+
+                    <p>
+
+                        Blood Group:
+
+                        <strong>
+                            {{ req["blood_group"] }}
+                        </strong>
+
+                    </p>
+
+
+                    <p>
+
+                        Hospital:
+
+                        {{ req["hospital"] }}
+
+                    </p>
+
+
+                    <p>
+
+                        City:
+
+                        {{ req["city"] }}
+
+                    </p>
+
+
+                    <span class="status">
+
+                        {{ req["status"] }}
+
+                    </span>
+
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+
+    {% else %}
+
+        <p class="no-data">
+
+            No blood requests yet.
+
+        </p>
+
+    {% endif %}
+
+
+</div>
+
+
+</body>
+
+</html>

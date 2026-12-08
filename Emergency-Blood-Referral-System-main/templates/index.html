@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartBlood - Emergency Blood Referral System</title>
+
+    <meta name="description"
+          content="SmartBlood connects blood donors with people who need blood.">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+
+    <div class="logo">
+        <span class="logo-drop">+</span>
+        <span>Smart<span class="red">Blood</span></span>
+    </div>
+
+    <nav>
+        <a href="/" class="active">
+            <span>⌂</span> Home
+        </a>
+
+        <a href="/donor-register">
+            <span>🩸</span> Donate Blood
+        </a>
+
+        <a href="/receiver-register">
+            <span>👥</span> Need Blood
+        </a>
+
+        <a href="/search">
+            <span>⌕</span> Search
+        </a>
+<div style="
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+">
+    <a href="/login">
+        <span>⇥</span> Login
+    </a>
+
+    
+</div>
+
+    </nav>
+
+</header>
+
+
+<!-- HERO SECTION -->
+<section class="hero">
+
+    <!-- HEARTBEAT LINE -->
+    <div class="heartbeat">
+
+        <svg viewBox="0 0 800 80"
+             xmlns="http://www.w3.org/2000/svg">
+
+            <path d="M0 40 H170 L190 40 L205 20 L220 60
+                     L240 5 L260 70 L280 40 H520
+                     L540 40 L555 20 L570 60
+                     L590 5 L610 70 L630 40 H800"
+                  fill="none"
+                  stroke="#d60016"
+                  stroke-width="5"
+                  stroke-linejoin="round"/>
+
+        </svg>
+
+    </div>
+
+
+    <h1>
+        <span class="blue">Give Blood,</span>
+        <span class="red">Save Life</span>
+    </h1>
+
+    <h2>
+        Smart Blood Donor and Receiver System
+    </h2>
+
+    <p class="hero-description">
+        Find suitable blood donors quickly and easily.
+    </p>
+
+
+    <!-- ACTION BUTTONS -->
+    <div class="hero-buttons">
+
+        <a href="/donor-register" class="hero-btn">
+            <span class="button-icon">🩸</span>
+            Become a Donor
+        </a>
+
+        <span class="button-divider"></span>
+
+        <a href="/receiver-register" class="hero-btn">
+            <span class="button-icon">👥</span>
+            Need Blood
+        </a>
+
+    </div>
+
+
+    <!-- STATISTICS -->
+    <div class="stats">
+
+        <div class="stat-card">
+
+            <div class="stat-icon donor-icon">
+                👥
+            </div>
+
+            <div class="stat-divider"></div>
+
+            <div class="stat-info">
+                <h3>{{ donor_count }}</h3>
+                <p>Registered Donors</p>
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon receiver-icon">
+                🩸
+            </div>
+
+            <div class="stat-divider"></div>
+
+            <div class="stat-info">
+                <h3>{{ receiver_count }}</h3>
+                <p>Receivers</p>
+            </div>
+
+        </div>
+
+
+        <div class="stat-card">
+
+            <div class="stat-icon request-icon">
+                📋
+            </div>
+
+            <div class="stat-divider"></div>
+
+            <div class="stat-info">
+                <h3>{{ request_count }}</h3>
+                <p>Blood Requests</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer style="
+    width: 100%;
+    margin-top: 35px;
+    padding: 25px 15px;
+    background: #c90018;
+    box-sizing: border-box;
+">
+
+    <p style="
+        margin: 0;
+        text-align: center;
+        font-weight: bold;
+        color: #1e0565;
+        font-size: 22px;
+    ">
+        ~~ SMART BLOOD DONOR & RECEIVER SYSTEM ~~
+    </p>
+
+    
+    </div>
+
+</footer>
+
+
+<footer style="
+    width: 100%;
+    margin-top: 35px;
+    padding: 25px 15px;
+    background: none;
+    box-sizing: none;
+">
+
+    <p style="
+        margin: 0;
+        text-align: center;
+        font-weight: bold;
+        color: #2f0565;
+        font-size: 25px;
+    ">
+     create by <br>
+             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ~ Rohit Dhangar
+    </p>
+
+    
+    </div>
+
+</footer>
+
+</body>
+</html>
