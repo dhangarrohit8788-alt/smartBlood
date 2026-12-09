@@ -1736,37 +1736,19 @@ load_dotenv()
 
 # Ensure schema/migrations run when launched by a WSGI server as well.
 create_database()
-
-# =========================================================
-# GOOGLE SEARCH ENGINE INDEXING
-# =========================================================
-
-@app.route("/robots.txt")
-def robots():
-    robots_text = """User-agent: *
-Allow: /
-
-Sitemap: https://smartblood-v2x4.onrender.com/sitemap.xml
-"""
-    return Response(robots_text, mimetype="text/plain")
-
-
 @app.route("/sitemap.xml")
 def sitemap():
     sitemap_xml = """<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-    <url>
-        <loc>https://smartblood-v2x4.onrender.com/</loc>
-    </url>
-    <url>
-        <loc>https://smartblood-v2x4.onrender.com/donor-register</loc>
-    </url>
-    <url>
-        <loc>https://smartblood-v2x4.onrender.com/receiver-register</loc>
-    </url>
-    <url>
-        <loc>https://smartblood-v2x4.onrender.com/privacy</loc>
-    </url>
-</urlset>
-"""
+    <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+        <url>
+            <loc>https://emergency-blood-referral-system.onrender.com/</loc>
+        </url>
+    </urlset>
+    """
     return Response(sitemap_xml, mimetype="application/xml")
+# =========================================================
+# RUN APPLICATION
+# =========================================================
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000, debug=True)
